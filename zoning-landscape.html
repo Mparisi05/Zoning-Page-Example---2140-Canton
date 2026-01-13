@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoning & Land Use Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: letter landscape;
+            margin: 0;
+        }
+
+        :root {
+            --charcoal: #25282a;
+            --slate: #5b6770;
+            --light-gray: #c1c6c8;
+            --blue: #0057b8;
+            --white: #ffffff;
+            --light-blue: #e8f1f8;
+            --amber: #f59e0b;
+            --amber-light: #fffbeb;
+            --amber-dark: #92400e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: white;
+            color: var(--charcoal);
+            width: 11in;
+            height: 8.5in;
+            margin: 0 auto;
+            padding: 0.4in 0.5in;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25in;
+            padding-bottom: 0.15in;
+            border-bottom: 3px solid var(--blue);
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--charcoal);
+            letter-spacing: -0.5px;
+        }
+
+        .page-header .property-address {
+            font-size: 15px;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3in;
+            flex: 1;
+        }
+
+        /* Left Column */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2in;
+        }
+
+        /* Current State Box */
+        .current-state {
+            background: linear-gradient(135deg, var(--charcoal) 0%, #3a3f42 100%);
+            border-radius: 8px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+        }
+
+        .zoning-badge {
+            background: white;
+            color: var(--charcoal);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .zoning-badge .code {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .zoning-badge .label {
+            font-size: 7px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--slate);
+            margin-top: 2px;
+        }
+
+        .current-state-info {
+            flex: 1;
+        }
+
+        .current-state-info h2 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .current-state-info p {
+            font-size: 11px;
+            opacity: 0.85;
+            line-height: 1.4;
+        }
+
+        .current-state-flu {
+            text-align: right;
+            border-left: 1px solid rgba(255,255,255,0.3);
+            padding-left: 20px;
+        }
+
+        .current-state-flu .flu-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 3px;
+        }
+
+        .current-state-flu .flu-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .current-state-flu .flu-desc {
+            font-size: 10px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* Grandfathered Notice */
+        .grandfathered-notice {
+            background: var(--amber-light);
+            border: 2px solid var(--amber);
+            border-radius: 8px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .grandfathered-notice .icon {
+            font-size: 24px;
+        }
+
+        .grandfathered-notice .content h3 {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--amber-dark);
+            margin-bottom: 3px;
+        }
+
+        .grandfathered-notice .content p {
+            font-size: 11px;
+            color: #78350f;
+        }
+
+        .grandfathered-notice .content strong {
+            color: var(--amber-dark);
+        }
+
+        /* Two Paths Section */
+        .paths-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paths-header {
+            text-align: center;
+            margin-bottom: 0.12in;
+        }
+
+        .paths-header .arrow {
+            font-size: 18px;
+            color: var(--slate);
+        }
+
+        .paths-header h3 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 3px;
+        }
+
+        .paths-container {
+            display: grid;
+            grid-template-columns: 1fr 36px 1fr;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .path-card {
+            border-radius: 8px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .path-card.grandfathered {
+            background: #f8f9fa;
+            border: 2px solid var(--charcoal);
+        }
+
+        .path-card.rezone {
+            background: var(--light-blue);
+            border: 2px solid var(--blue);
+        }
+
+        .path-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .path-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .grandfathered .path-icon {
+            background: var(--charcoal);
+        }
+
+        .rezone .path-icon {
+            background: var(--blue);
+        }
+
+        .path-card-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .grandfathered .path-card-header h3 {
+            color: var(--charcoal);
+        }
+
+        .rezone .path-card-header h3 {
+            color: var(--blue);
+        }
+
+        .path-card > p {
+            font-size: 11px;
+            color: var(--slate);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .path-card .ideal-for {
+            background: white;
+            border-radius: 5px;
+            padding: 10px 12px;
+            font-size: 10px;
+            margin-top: 10px;
+        }
+
+        .rezone .ideal-for {
+            background: rgba(255,255,255,0.7);
+        }
+
+        .path-card .ideal-for strong {
+            display: block;
+            color: var(--charcoal);
+            margin-bottom: 4px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .path-card .ideal-for span {
+            color: var(--slate);
+            line-height: 1.5;
+        }
+
+        .or-column {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .or-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--slate);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* Right Column */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15in;
+        }
+
+        /* NAC Districts Section */
+        .nac-districts {
+            background: #f8f9fa;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 16px 20px;
+        }
+
+        .nac-districts h3 {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nac-districts h3::before {
+            content: "";
+            width: 4px;
+            height: 16px;
+            background: var(--blue);
+            border-radius: 2px;
+        }
+
+        .districts-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .district-item {
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 6px;
+            border: 1px solid var(--light-gray);
+            background: white;
+        }
+
+        .district-item.highlight {
+            border-color: var(--blue);
+            border-width: 2px;
+            background: var(--light-blue);
+        }
+
+        .district-item .code {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--charcoal);
+            line-height: 1;
+        }
+
+        .district-item.highlight .code {
+            color: var(--blue);
+        }
+
+        .district-item .name {
+            font-size: 8px;
+            color: var(--slate);
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        .district-item.highlight .name {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .nac-note {
+            margin-top: 10px;
+            font-size: 10px;
+            color: var(--slate);
+            text-align: center;
+            font-style: italic;
+        }
+
+        .nac-note strong {
+            color: var(--blue);
+        }
+
+        /* NRC Uses Section */
+        .nrc-section {
+            flex: 1;
+            border: 2px solid var(--blue);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nrc-header {
+            background: var(--blue);
+            color: white;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nrc-header h3 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .nrc-header .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .nrc-content {
+            padding: 14px 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .uses-column h4 {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid;
+        }
+
+        .uses-column.permitted h4 {
+            color: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .uses-column.special h4 {
+            color: var(--slate);
+            border-color: var(--light-gray);
+        }
+
+        .uses-column ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 12px;
+        }
+
+        .uses-column li {
+            font-size: 10px;
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .uses-column li::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .uses-column.permitted li::before {
+            background: var(--blue);
+        }
+
+        .uses-column.special li::before {
+            background: var(--light-gray);
+        }
+
+        /* Redesigned NRC Content */
+        .nrc-content-redesign {
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .featured-uses h4,
+        .other-uses h4 {
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .featured-use {
+            background: #f8f9fa;
+            border-left: 3px solid var(--blue);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .featured-use.highlight-use {
+            background: var(--light-blue);
+            border-left-color: var(--charcoal);
+            border-left-width: 4px;
+        }
+
+        .featured-use .use-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .featured-use .se-tag {
+            background: var(--slate);
+            color: white;
+            font-size: 7px;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .featured-use .use-desc {
+            font-size: 9px;
+            color: var(--slate);
+            line-height: 1.4;
+        }
+
+        .other-uses h4 {
+            color: var(--slate);
+            margin-bottom: 6px;
+        }
+
+        .other-uses-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .other-uses-list span {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            color: var(--charcoal);
+        }
+
+        .other-uses-list span sup {
+            color: var(--slate);
+            font-size: 7px;
+        }
+
+        .se-note {
+            margin-top: 6px;
+            font-size: 8px;
+            color: var(--slate);
+            font-style: italic;
+        }
+
+        /* Footer */
+        .page-footer {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: var(--slate);
+        }
+
+        .page-footer .note {
+            font-style: italic;
+        }
+
+        .page-footer .contact {
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="page-header">
+        <h1>Zoning &amp; Land Use Overview</h1>
+        <div class="property-address">[Property Address]</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Left Column -->
+        <div class="left-column">
+
+            <!-- Current State -->
+            <div class="current-state">
+                <div class="zoning-badge">
+                    <div class="code">GC</div>
+                    <div class="label">Zoning</div>
+                </div>
+                <div class="current-state-info">
+                    <h2>General Commercial</h2>
+                    <p>Most flexible commercial zoning district next to Light Industrial</p>
+                </div>
+                <div class="current-state-flu">
+                    <div class="flu-label">Future Land Use</div>
+                    <div class="flu-value">NAC</div>
+                    <div class="flu-desc">Neighborhood Activity Center</div>
+                </div>
+            </div>
+
+            <!-- Grandfathered Notice -->
+            <div class="grandfathered-notice">
+                <div class="icon">📋</div>
+                <div class="content">
+                    <h3>Grandfathered Status — Active Since the 1990s</h3>
+                    <p>Current use on file with County Records: <strong>"Lawn Equipment &amp; Small Engine Repair"</strong></p>
+                </div>
+            </div>
+
+            <!-- Two Paths -->
+            <div class="paths-section">
+                <div class="paths-header">
+                    <div class="arrow">▼</div>
+                    <h3>Buyer Options</h3>
+                </div>
+
+                <div class="paths-container">
+                    <div class="path-card grandfathered">
+                        <div class="path-card-header">
+                            <div class="path-icon">🔧</div>
+                            <h3>Continue Grandfathered Use</h3>
+                        </div>
+                        <p>Buyer may continue operating under the current use or a substantially similar use. No rezoning required.</p>
+                        <div class="ideal-for">
+                            <strong>Ideal For:</strong>
+                            <span>Equipment repair, small engine service, lawnmower sales/service, similar trade operations</span>
+                        </div>
+                    </div>
+
+                    <div class="or-column">
+                        <div class="or-circle">OR</div>
+                    </div>
+
+                    <div class="path-card rezone">
+                        <div class="path-card-header">
+                            <div class="path-icon">🏪</div>
+                            <h3>Rezone to NAC-Compatible District</h3>
+                        </div>
+                        <p>If use changes significantly, rezoning to a district within the NAC future land use is the most likely path to approval.</p>
+                        <div class="ideal-for">
+                            <strong>Ideal For:</strong>
+                            <span>Contractor offices, light vehicle repair/PPF, personal services, exterminators, retail, appliance repair</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+
+            <!-- NAC Districts -->
+            <div class="nac-districts">
+                <h3>NAC-Compatible Zoning Districts</h3>
+                <div class="districts-grid">
+                    <div class="district-item">
+                        <div class="code">SC</div>
+                        <div class="name">Suburban Condo<br>Residential</div>
+                    </div>
+                    <div class="district-item">
+                        <div class="code">LRO</div>
+                        <div class="name">Low Rise<br>Office</div>
+                    </div>
+                    <div class="district-item">
+                        <div class="code">LRC</div>
+                        <div class="name">Limited Retail<br>Commercial</div>
+                    </div>
+                    <div class="district-item highlight">
+                        <div class="code">NRC</div>
+                        <div class="name">Neighborhood Retail<br>Commercial</div>
+                    </div>
+                    <div class="district-item">
+                        <div class="code">RSL</div>
+                        <div class="name">Residential<br>Senior Living</div>
+                    </div>
+                </div>
+                <p class="nac-note"><strong>NRC</strong> is the most flexible commercial district within NAC</p>
+            </div>
+
+            <!-- NRC Uses -->
+            <div class="nrc-section">
+                <div class="nrc-header">
+                    <h3>NRC Zoning Uses</h3>
+                    <span class="badge">Most Flexible Option</span>
+                </div>
+                <div class="nrc-content-redesign">
+                    <div class="featured-uses">
+                        <h4>Key Permitted Uses</h4>
+                        <div class="featured-use highlight-use">
+                            <div class="use-name">Office, Contractor<span class="se-tag">SE</span></div>
+                            <div class="use-desc">Office used by building, heating, plumbing, electrical, or other contractor for office operations and storage of materials, supplies, and equipment</div>
+                        </div>
+                        <div class="featured-use">
+                            <div class="use-name">Personal Services</div>
+                            <div class="use-desc">Includes exterminators, beauty/barber shops, dry cleaning, fitness studios, tailor/alterations, and similar services</div>
+                        </div>
+                        <div class="featured-use">
+                            <div class="use-name">Light Vehicle Repair</div>
+                            <div class="use-desc">Oil changes, tire rotations, brakes, inspections, PPF/protective covering installation. Does not include body shop work.</div>
+                        </div>
+                        <div class="featured-use">
+                            <div class="use-name">Retail Sales</div>
+                            <div class="use-desc">Auto parts, hardware, sporting goods, appliances, pet supplies, and general merchandise retail</div>
+                        </div>
+                        <div class="featured-use">
+                            <div class="use-name">Appliance Repair<span class="se-tag">SE</span></div>
+                            <div class="use-desc">Repair services for household and commercial appliances</div>
+                        </div>
+                    </div>
+                    <div class="other-uses">
+                        <h4>Additional Uses</h4>
+                        <div class="other-uses-list">
+                            <span>Restaurant</span>
+                            <span>Bank / Financial</span>
+                            <span>Day Care</span>
+                            <span>Car Wash</span>
+                            <span>Conv. Store w/ Fuel</span>
+                            <span>Place of Worship</span>
+                            <span>Animal Hospital<sup>SE</sup></span>
+                            <span>Indoor Recreation<sup>SE</sup></span>
+                            <span>Vehicle Rental<sup>SE</sup></span>
+                            <span>Lab Testing<sup>SE</sup></span>
+                        </div>
+                        <div class="se-note"><sup>SE</sup> = Special Exception Required</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="page-footer">
+        <div class="note">Full zoning schedules and rezoning guidance available upon request.</div>
+        <div class="contact">Industry Real Estate Partners</div>
+    </div>
+
+</body>
+</html>
